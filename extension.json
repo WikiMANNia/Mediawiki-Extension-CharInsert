@@ -1,22 +1,15 @@
 {
 	"name": "CharInsert",
-	"author": "Brooke Vibber",
+	"author": "Brion Vibber",
 	"url": "https://www.mediawiki.org/wiki/Extension:CharInsert",
+	"version": "2.0",
 	"descriptionmsg": "charinsert-desc",
 	"license-name": "GPL-2.0-or-later",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.48.0"
+		"MediaWiki": ">= 1.35"
 	},
-	"Hooks": {
-		"ParserFirstCallInit": "CharInsertHookHandler",
-		"BeforePageDisplay": "CharInsertHookHandler"
-	},
-	"HookHandlers": {
-		"CharInsertHookHandler": {
-			"class": "MediaWiki\\Extension\\CharInsert\\Hooks"
-		}
-	},
+	"callback": "MediaWiki\\Extension\\CharInsert\\Hooks::onRegistration",
 	"MessagesDirs": {
 		"CharInsert": [
 			"i18n"
@@ -43,6 +36,15 @@
 	},
 	"AutoloadNamespaces": {
 		"MediaWiki\\Extension\\CharInsert\\": "includes/"
+	},
+	"Hooks": {
+		"ParserFirstCallInit": "CharInsertHookHandler",
+		"BeforePageDisplay": "CharInsertHookHandler"
+	},
+	"HookHandlers": {
+		"CharInsertHookHandler": {
+			"class": "MediaWiki\\Extension\\CharInsert\\Hooks"
+		}
 	},
 	"manifest_version": 2
 }
